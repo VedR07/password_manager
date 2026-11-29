@@ -11,9 +11,10 @@ import threading
 import time
 
 # The browser enforces the user's exact auto-lock delay; the server adds a
-# short grace period on top as defence in depth for abandoned sessions.
-MIN_SERVER_IDLE_SECONDS = 60
-GRACE_SECONDS = 15
+# grace period on top as defence in depth for abandoned sessions.
+# Set to 15 minutes so the server never times out before the client does.
+MIN_SERVER_IDLE_SECONDS = 900
+GRACE_SECONDS = 60
 
 
 def server_idle_timeout(auto_lock_seconds: int) -> int:
