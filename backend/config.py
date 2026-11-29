@@ -47,7 +47,11 @@ class Config:
     HIBP_CACHE_SECONDS = int(os.getenv("HIBP_CACHE_SECONDS", "900"))
 
     # Hostnames accepted in the Host header (DNS-rebinding protection for a
-    # service that only ever runs on the loopback interface).
+    # service that only ever runs on the loopback interface, or a known public
+    # host when EXTRA_ALLOWED_HOSTNAMES is set via environment variable).
     ALLOWED_HOSTNAMES = {"127.0.0.1", "localhost", "::1"}
+    _extra = os.getenv("EXTRA_ALLOWED_HOSTNAMES", "")
+    if _extra:
+        ALLOWED_HOSTNAMES |= {h.strip() for h in _extra.split(",") if h.strip()}
 
     MAX_CONTENT_LENGTH = 8 * 1024 * 1024
