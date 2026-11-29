@@ -37,7 +37,11 @@ def create_app(config: type = Config, *, hibp_http=None, clock=None) -> Flask:
     app = Flask(__name__, static_folder=None)
     app.config.from_object(config)
 
-    db = Database(config.DATABASE_PATH)
+    db = (
+        Database(url=config.DATABASE_URL)
+        if config.DATABASE_URL
+        else Database(path=config.DATABASE_PATH)
+    )
     clock_kwargs = {"clock": clock} if clock else {}
     app.extensions["vault_services"] = SimpleNamespace(
         db=db,

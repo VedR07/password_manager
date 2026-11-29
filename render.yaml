@@ -1,3 +1,9 @@
+databases:
+  - name: vault-db
+    databaseName: vault
+    user: vault
+    plan: free
+
 services:
   - type: web
     name: secure-password-vault
@@ -32,3 +38,8 @@ services:
         value: "../frontend/dist"
       - key: PYTHON_VERSION
         value: "3.12.0"
+      # Injected automatically from the free PostgreSQL database above.
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vault-db
+          property: connectionString

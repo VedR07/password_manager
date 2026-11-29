@@ -32,6 +32,8 @@ class Config:
     PORT = int(os.getenv("PORT", "5000"))
 
     DATABASE_PATH = _env_path("DATABASE_PATH", BASE_DIR / "instance" / "vault.db")
+    # PostgreSQL DSN injected by Render (or any host). When set, overrides DATABASE_PATH.
+    DATABASE_URL = os.getenv("DATABASE_URL", "")
     FRONTEND_DIST = _env_path("FRONTEND_DIST", BASE_DIR.parent / "frontend" / "dist")
 
     # PBKDF2-HMAC-SHA256 work factor. 600,000 follows the OWASP Password
