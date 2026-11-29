@@ -23,10 +23,8 @@ services:
       - key: HOST
         value: 0.0.0.0
       # PORT is auto-injected by Render; Gunicorn reads it from $PORT above.
-      # Set your Render service hostname here after first deploy, e.g.:
-      #   your-service-name.onrender.com
-      - key: EXTRA_ALLOWED_HOSTNAMES
-        value: ""   # <-- fill in after Render assigns your URL
+      # RENDER_EXTERNAL_HOSTNAME is also auto-injected and whitelisted in config.py.
+      # Only set EXTRA_ALLOWED_HOSTNAMES if you add a custom domain.
       - key: KDF_ITERATIONS
         value: "600000"
       - key: FRONTEND_DIST

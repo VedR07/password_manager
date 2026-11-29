@@ -46,10 +46,13 @@ class Config:
     HIBP_ADD_PADDING = _env_bool("HIBP_ADD_PADDING", True)
     HIBP_CACHE_SECONDS = int(os.getenv("HIBP_CACHE_SECONDS", "900"))
 
-    # Hostnames accepted in the Host header (DNS-rebinding protection for a
-    # service that only ever runs on the loopback interface, or a known public
-    # host when EXTRA_ALLOWED_HOSTNAMES is set via environment variable).
+    # Hostnames accepted in the Host header (DNS-rebinding protection).
+    # RENDER_EXTERNAL_HOSTNAME is auto-injected by Render (e.g. my-app.onrender.com).
+    # EXTRA_ALLOWED_HOSTNAMES can be a comma-separated list for custom domains.
     ALLOWED_HOSTNAMES = {"127.0.0.1", "localhost", "::1"}
+    _render_host = os.getenv("RENDER_EXTERNAL_HOSTNAME", "")
+    if _render_host:
+        ALLOWED_HOSTNAMES.add(_render_host)
     _extra = os.getenv("EXTRA_ALLOWED_HOSTNAMES", "")
     if _extra:
         ALLOWED_HOSTNAMES |= {h.strip() for h in _extra.split(",") if h.strip()}
