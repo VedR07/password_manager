@@ -1,4 +1,4 @@
-/** Vault-wide security metrics, computed from real saved credentials only. */
+
 
 export function summarizeVault(items, reuse) {
   const total = items.length;
@@ -28,8 +28,8 @@ export function summarizeVault(items, reuse) {
     highest,
     lowest,
     averageLength: mean(lengths),
-    // Geometric mean of the keyspaces: 10^(mean of log10 K). An arithmetic mean
-    // would be dominated entirely by the single largest keyspace.
+    
+    
     averageKeyspaceLog10: mean(items.map((i) => i.analysis.keyspaceLog10)),
   };
 }

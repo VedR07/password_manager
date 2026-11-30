@@ -2,7 +2,7 @@ import { Bar } from 'react-chartjs-2';
 import { formatScientificFromLog10, superscript } from '../../security/math.js';
 import { axis, baseOptions, useChartTheme } from './chartTheme.js';
 
-/** Reference points computed from the same formula K = N^L. */
+
 const REFERENCES = [
   { label: '4-digit PIN (10⁴)', N: 10, L: 4 },
   { label: '8 lowercase (26⁸)', N: 26, L: 8 },
@@ -11,7 +11,7 @@ const REFERENCES = [
   { label: 'AES-128 key (2¹²⁸)', N: 2, L: 128 },
 ];
 
-/** Horizontal bars on a logarithmic scale: bar length = log10(K) = number of decimal digits. */
+
 export function KeyspaceChart({ analysis }) {
   const t = useChartTheme();
   const rows = [

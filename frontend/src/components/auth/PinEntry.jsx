@@ -5,10 +5,7 @@ import { PinDots } from '../ui/primitives.jsx';
 export const PIN_MIN = 4;
 export const PIN_MAX = 12;
 
-/**
- * PIN field: a real numeric input (keyboard, screen readers, password
- * managers) plus an on-screen keypad for touch. Digits only, 4–12 long.
- */
+
 export function PinEntry({ value, onChange, onSubmit, disabled, error, label = 'PIN', submitLabel = 'Unlock', busy }) {
   const inputRef = useRef(null);
   useEffect(() => {

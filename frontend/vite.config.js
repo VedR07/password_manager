@@ -9,7 +9,7 @@ export default defineConfig({
     host: 'localhost',
     port: 5173,
     strictPort: true,
-    // Same-origin API in development; the Flask app serves the built files in production.
+    
     proxy: { '/api': { target: backend, changeOrigin: false } },
   },
   build: { outDir: 'dist', sourcemap: false, chunkSizeWarningLimit: 800 },

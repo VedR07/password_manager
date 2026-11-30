@@ -1,5 +1,4 @@
-/* Secure Password Vault — original design system. Light tokens on :root, dark
-   tokens swapped via prefers-color-scheme (system) or [data-theme="dark"]. */
+
 
 :root {
   color-scheme: light;
@@ -109,7 +108,7 @@
   --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
-/* ------------------------------------------------------------------ base */
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -141,7 +140,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--fill); padd
 .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--card); padding: 8px 12px; border-radius: 8px; }
 .skip-link:focus { left: 8px; }
 
-/* ---------------------------------------------------------------- layout */
+
 .app-shell { min-height: 100vh; }
 .app-main { padding: 0 16px calc(var(--nav-h) + var(--safe-bottom) + 32px); outline: none; }
 .page { max-width: 760px; margin: 0 auto; }
@@ -178,7 +177,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--fill); padd
   .app-main { padding: 12px 32px 48px; }
 }
 
-/* --------------------------------------------------------------- headers */
+
 .page-header { padding-top: max(12px, env(safe-area-inset-top, 0px)); margin-bottom: 12px; }
 .page-header-bar { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
 .page-header-actions { display: flex; align-items: center; gap: 4px; }
@@ -188,7 +187,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--fill); padd
 .page-subtitle { color: var(--text-secondary); margin-top: 6px; }
 .page-section-heading { font-size: 1.35rem; margin: 28px 0 4px; }
 
-/* -------------------------------------------------------------- controls */
+
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 0;
@@ -237,7 +236,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--fill); padd
 .btn-primary .spinner, .btn-danger .spinner { border-color: rgba(255, 255, 255, 0.35); border-top-color: #fff; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------------------------------------------------------------- badges */
+
 .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; white-space: nowrap; }
 .badge-good { background: var(--good-bg); color: var(--good); }
 .badge-warning { background: var(--warning-bg); color: var(--warning); }
@@ -251,7 +250,7 @@ code { font-family: var(--mono); font-size: 0.9em; background: var(--fill); padd
 .tone-danger { background: #e8663c; color: #fff; }
 .tone-critical { background: #d03b3b; color: #fff; }
 
-/* ----------------------------------------------------------- grouped list */
+
 .section { margin: 22px 0; }
 .section-title { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); margin: 0 0 7px 16px; }
 .section-footer { font-size: 0.8rem; color: var(--text-secondary); margin: 7px 16px 0; }
@@ -287,7 +286,7 @@ ul.group, ul.list { list-style: none; margin: 0; padding: 0; }
   background: linear-gradient(145deg, hsl(var(--site-hue) 62% 56%), hsl(calc(var(--site-hue) + 25) 58% 44%));
 }
 
-/* ----------------------------------------------------------------- tiles */
+
 .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
 @media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
 .tile {
@@ -309,7 +308,7 @@ ul.group, ul.list { list-style: none; margin: 0; padding: 0; }
 .tile-yellow .tile-icon { background: #d99a00; }
 .tile-red .tile-icon { background: #d03b3b; }
 
-/* -------------------------------------------------------- states/banners */
+
 .state-block { text-align: center; padding: 40px 20px; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .state-block h3 { color: var(--text); font-size: 1.2rem; }
 .state-block p { max-width: 460px; }
@@ -327,7 +326,7 @@ ul.group, ul.list { list-style: none; margin: 0; padding: 0; }
 .toast-error { background: var(--critical); color: #fff; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---------------------------------------------------------------- sheets */
+
 .sheet-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.4); display: flex; align-items: flex-end; justify-content: center; animation: fade-in 0.15s; }
 .sheet {
   background: var(--bg); width: 100%; max-height: 94vh; border-radius: 16px 16px 0 0; display: flex; flex-direction: column;
@@ -348,7 +347,7 @@ ul.group, ul.list { list-style: none; margin: 0; padding: 0; }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0.4; } }
 
-/* ----------------------------------------------------------------- forms */
+
 .form-layout { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .form-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: start; } .form-analysis { position: sticky; top: 0; } }
 .credential-form { display: flex; flex-direction: column; gap: 14px; }
@@ -377,7 +376,7 @@ ul.group, ul.list { list-style: none; margin: 0; padding: 0; }
 .two-col { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 960px) { .two-col { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } }
 
-/* ------------------------------------------------------------------ cards */
+
 .card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px; min-width: 0; }
 .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .card-head h3 { font-size: 1.02rem; font-weight: 650; flex: 1; min-width: 0; }
@@ -472,7 +471,7 @@ input[type="range"] { accent-color: var(--accent); }
 .formula-list dt { font-weight: 700; margin-top: 10px; font-family: "Cambria Math", Georgia, serif; }
 .formula-list dd { margin: 2px 0 0; color: var(--text-secondary); }
 
-/* ---------------------------------------------------------------- detail */
+
 .detail-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 0 8px; }
 .detail-hero h1 { font-size: 1.6rem; margin-top: 6px; overflow-wrap: anywhere; }
 .detail-badges { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -480,7 +479,7 @@ input[type="range"] { accent-color: var(--accent); }
 .action-bar .btn { flex: 1 1 140px; }
 .notes-text { white-space: pre-wrap; margin: 0; }
 
-/* ------------------------------------------------------------- dashboard */
+
 .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
 @media (min-width: 640px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1100px) { .stat-grid { grid-template-columns: repeat(6, 1fr); } }
@@ -520,7 +519,7 @@ a.stat-tile:hover { background: var(--card-2); text-decoration: none; }
 .graph-groups { padding-left: 20px; font-size: 0.9rem; margin: 8px 0 0; }
 .graph-groups li { margin: 4px 0; }
 
-/* ------------------------------------------------------------------ auth */
+
 .auth-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: max(24px, env(safe-area-inset-top, 0px)) 16px max(24px, env(safe-area-inset-bottom, 0px)); }
 .auth-card { width: 100%; max-width: 400px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .auth-card.onboarding { max-width: 520px; }
@@ -550,7 +549,7 @@ a.stat-tile:hover { background: var(--card-2); text-decoration: none; }
 .auth-footnote { font-size: 0.8rem; color: var(--text-secondary); max-width: 360px; display: block; }
 .auth-footnote svg { vertical-align: -2px; margin-right: 4px; }
 
-/* ------------------------------------------------------------ learn/about */
+
 .formula-grid { display: grid; gap: 12px; margin-bottom: 12px; grid-template-columns: minmax(0, 1fr); }
 .formula-grid .card { margin-bottom: 0; }
 @media (min-width: 820px) { .formula-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

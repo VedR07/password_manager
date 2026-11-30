@@ -1,4 +1,4 @@
-/** Save generated content as a file in the browser. */
+
 export function downloadFile(filename, content, type) {
   const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');

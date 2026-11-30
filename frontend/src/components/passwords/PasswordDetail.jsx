@@ -45,13 +45,13 @@ export function PasswordDetail() {
   const password = item?.credential.password;
   const hibpStatus = item?.credential.hibp?.status;
 
-  // Lookup details belong to one specific password; drop them when it changes.
+  
   useEffect(() => {
     setBreachError(null);
     setRangeSize(null);
   }, [password]);
 
-  // A never-checked credential (e.g. freshly imported) is checked once when opened.
+  
   useEffect(() => {
     if (hibpStatus === 'unchecked' && autoChecked.current !== id) {
       autoChecked.current = id;

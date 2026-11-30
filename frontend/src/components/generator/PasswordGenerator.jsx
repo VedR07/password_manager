@@ -12,7 +12,7 @@ const OPTION_ROWS = [
 
 export const DEFAULT_GENERATOR_OPTIONS = { length: 20, uppercase: true, lowercase: true, digits: true, symbols: true };
 
-/** Generator controls + output. Generation uses crypto.getRandomValues (see security/generator.js). */
+
 export function PasswordGenerator({ onGenerated, onUse, onCopy, password }) {
   const [options, setOptions] = useState(DEFAULT_GENERATOR_OPTIONS);
   const [error, setError] = useState(null);
@@ -26,7 +26,7 @@ export function PasswordGenerator({ onGenerated, onUse, onCopy, password }) {
     }
   }, [onGenerated]);
 
-  // Generate once on mount when no password has been supplied yet.
+  
   const hasInitialPassword = useRef(Boolean(password));
   useEffect(() => {
     if (hasInitialPassword.current) return;

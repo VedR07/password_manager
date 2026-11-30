@@ -1,10 +1,7 @@
 import { Component } from 'react';
 import { ErrorState } from './primitives.jsx';
 
-/**
- * Contains render errors to one screen instead of blanking the app. Shows a
- * friendly message only — no stack traces or error details in the UI.
- */
+
 export class ErrorBoundary extends Component {
   constructor(props) {
     super(props);

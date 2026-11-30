@@ -11,7 +11,7 @@ const FEATURES = [
   ['refresh', 'Auto-lock', 'The vault locks itself after inactivity, and limits PIN attempts.'],
 ];
 
-/** First run: welcome → create PIN → confirm PIN → vault. */
+
 export function Onboarding() {
   const { setup } = useVault();
   const [step, setStep] = useState('welcome');

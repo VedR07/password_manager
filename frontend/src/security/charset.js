@@ -1,17 +1,11 @@
-/**
- * Character-class detection and the character-space size N.
- *
- * N is the sum of the sizes of the character classes that actually appear in
- * the password. This models an attacker who knows which classes were used and
- * brute-forces over exactly those — an estimate of theoretical search space,
- * not a model of how humans actually choose passwords.
- */
+
+
 
 export const CHARACTER_CLASSES = [
   { id: 'lowercase', label: 'Lowercase', example: 'a–z', size: 26, test: (c) => c >= 'a' && c <= 'z' },
   { id: 'uppercase', label: 'Uppercase', example: 'A–Z', size: 26, test: (c) => c >= 'A' && c <= 'Z' },
   { id: 'digits', label: 'Digits', example: '0–9', size: 10, test: (c) => c >= '0' && c <= '9' },
-  // The 32 printable ASCII punctuation symbols: ! " # $ % & ' ( ) * + , - . / : ; < = > ? @ [ \ ] ^ _ ` { | } ~
+  
   { id: 'symbols', label: 'Symbols', example: '!@#$…', size: 32, test: (c) => /^[!-/:-@[-`{-~]$/.test(c) },
   // Space completes the 95 printable ASCII characters (26 + 26 + 10 + 32 + 1).
   { id: 'space', label: 'Space', example: '␠', size: 1, test: (c) => c === ' ' },

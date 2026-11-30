@@ -1,28 +1,18 @@
-/**
- * Central password-analysis engine. Pure functions — no UI, no network.
- *
- * Pipeline (matches the project methodology):
- *   password → characteristics → character space N → length L
- *   → keyspace K = N^L → entropy H = L·log2 N → collision probability
- *   → (async, see runBreachCheck) local SHA-1 → 5-char prefix → HIBP → local suffix match
- *   → reuse analysis → classification → recommendations
- */
+
+
 
 import { CHARACTER_CLASSES, characterSpace, codePoints, detectCharacterClasses } from './charset.js';
 import { collisionProbability, entropyBits, keyspace, keyspaceLog10 } from './math.js';
 import { detectPatterns } from './patterns.js';
 import { intrinsicStrength, LEVELS, overallLevel, statusBadge, THRESHOLDS } from './strength.js';
 
-/** Default n for the collision estimate: one million independent users. */
+
 export const DEFAULT_COLLISION_SAMPLES = 1_000_000;
 
-/** Offline attacker model for the time estimate: 10^10 guesses/second (fast-hash GPU rig). */
+
 export const GUESSES_PER_SECOND_LOG10 = 10;
 
-/**
- * @param {string} password
- * @param {object} context  { username, email, website, title, hibp: {status, count}, reuseCount, collisionSamples }
- */
+
 export function analyzePassword(password, context = {}) {
   const chars = codePoints(password);
   const length = chars.length;
@@ -50,7 +40,7 @@ export function analyzePassword(password, context = {}) {
     entropy,
     collisionSamples: samples,
     collisionProbability: collision,
-    // Expected brute-force time = (K / 2) / rate, in log10 seconds.
+    
     crackTimeLog10: log10K - Math.log10(2) - GUESSES_PER_SECOND_LOG10,
     patternWarnings,
     hibpStatus: hibp.status,

@@ -1,10 +1,5 @@
-/**
- * Exportable security reports (self-contained HTML, printable to PDF).
- *
- * Privacy rules enforced here: the plaintext password is never written, the
- * SHA-1 appears only as its 5-character prefix (the same value HIBP already
- * saw), and account usernames are omitted.
- */
+
+
 
 import { formatBigInt, formatDurationFromLog10, formatProbability, formatScientificFromLog10 } from './math.js';
 import { CHARACTER_CLASSES } from './charset.js';

@@ -1,4 +1,4 @@
-/** Small reusable building blocks for the grouped-list, card-based UI. */
+
 
 import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -64,7 +64,7 @@ export function Section({ title, footer, children, className = '' }) {
   );
 }
 
-/** A grouped-list row. Renders as a link, button or static row. */
+
 export function Row({ icon, iconTone, title, detail, value, to, onClick, chevron, children, danger, disabled, ariaLabel }) {
   const content = (
     <>
@@ -113,7 +113,7 @@ export function Segmented({ options, value, onChange, label }) {
 
 const TONE_ICON = { good: 'shieldCheck', warning: 'alert', danger: 'alert', critical: 'alert', neutral: 'info', info: 'info' };
 
-/** Status never relies on colour alone: every badge carries an icon and text. */
+
 export function Badge({ tone = 'neutral', children, icon }) {
   return (
     <span className={`badge badge-${tone}`}>
@@ -123,7 +123,7 @@ export function Badge({ tone = 'neutral', children, icon }) {
   );
 }
 
-/** Generated site icon — a letter tile coloured from the name. No favicons are fetched (privacy). */
+
 export function SiteIcon({ name, category, size = 40 }) {
   const text = (name || '?').replace(/^demo\s*·\s*/i, '').trim();
   let hash = 0;
@@ -141,7 +141,7 @@ export function SiteIcon({ name, category, size = 40 }) {
   );
 }
 
-/** Modal sheet with focus management: focuses the first field, traps Tab, closes on Escape, restores focus. */
+
 export function Sheet({ title, onClose, children, footer, wide }) {
   const ref = useRef(null);
   const titleId = useId();
@@ -213,7 +213,7 @@ export function ConfirmDialog({ title, message, confirmLabel = 'Delete', onConfi
   );
 }
 
-/** Expandable panel (native <details> for built-in keyboard and screen-reader support). */
+
 export function Disclosure({ summary, children, defaultOpen = false, icon = 'info' }) {
   return (
     <details className="disclosure" open={defaultOpen}>

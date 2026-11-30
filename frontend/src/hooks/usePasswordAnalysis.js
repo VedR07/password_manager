@@ -5,18 +5,12 @@ import { lookupBreach } from '../state/VaultContext.jsx';
 
 const HIBP_DEBOUNCE_MS = 800;
 
-/**
- * Live analysis for a password being typed. The maths runs synchronously on
- * every change (it is cheap); SHA-1 is computed locally; the HIBP lookup is
- * debounced so it runs once typing pauses, not on every keystroke.
- *
- * @param initialHibp  a stored result for `password` (e.g. when opening a saved credential)
- */
+
 export function usePasswordAnalysis(password, context = {}, { initialHibp = null } = {}) {
   const { sha1, error: sha1Error } = useSha1(password);
   const [breach, setBreach] = useState(() => (initialHibp && initialHibp.status !== 'unchecked' ? { forPassword: password, hibp: initialHibp } : null));
   const [checkingFor, setCheckingFor] = useState(null);
-  const inflight = useRef(new Map()); // password -> promise (memory only, cleared on completion)
+  const inflight = useRef(new Map()); 
   const latestPassword = useRef(password);
   latestPassword.current = password;
 
@@ -41,7 +35,7 @@ export function usePasswordAnalysis(password, context = {}, { initialHibp = null
     return () => clearTimeout(timer);
   }, [password, breach, runCheck]);
 
-  // Never show a breach result that belongs to a different password.
+  
   const current = breach?.forPassword === password ? breach : null;
   const checking = !current && checkingFor === password && Boolean(password);
   const hibp = current?.hibp ?? { status: checking ? 'checking' : 'unchecked', count: 0 };
@@ -64,7 +58,7 @@ export function usePasswordAnalysis(password, context = {}, { initialHibp = null
     rangeSize: current?.rangeSize ?? null,
     checking,
     runCheck,
-    /** Resolve the breach result for the current password (reuses an in-flight check). */
+    
     ensureChecked: () => (current ? Promise.resolve(current) : runCheck()),
   };
 }

@@ -10,7 +10,7 @@ const VaultContext = createContext(null);
 
 const DEFAULT_SETTINGS = { theme: 'system', auto_lock_seconds: 300, lock_on_hide: false, clipboard_seconds: 30, max_attempts: 5 };
 
-/** Run the k-anonymity breach check; failures become an explicit "unavailable" result, never "not found". */
+
 export async function lookupBreach(password) {
   try {
     const result = await checkPwnedPassword(password, fetchHibpRange);
@@ -21,12 +21,12 @@ export async function lookupBreach(password) {
 }
 
 export function VaultProvider({ children }) {
-  const [phase, setPhase] = useState('loading'); // loading | offline | setup | locked | unlocked
+  const [phase, setPhase] = useState('loading'); 
   const [authStatus, setAuthStatus] = useState(null);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [credentials, setCredentials] = useState([]);
   const [lockReason, setLockReason] = useState(null);
-  const [bulkCheck, setBulkCheck] = useState(null); // { done, total } while "check all" runs
+  const [bulkCheck, setBulkCheck] = useState(null); 
   const bulkCancel = useRef(false);
 
   const wipe = useCallback(() => {
@@ -58,7 +58,7 @@ export function VaultProvider({ children }) {
     try {
       await api.lock();
     } catch {
-      /* the session is discarded locally either way */
+      
     }
     wipe();
     setLockReason(reason);
@@ -90,7 +90,7 @@ export function VaultProvider({ children }) {
   const setup = useCallback(async (pin) => startSession(await api.setup(pin)), [startSession]);
   const unlock = useCallback(async (pin) => startSession(await api.unlock(pin)), [startSession]);
 
-  // ------------------------------------------------------------ analysis
+  
   const valid = useMemo(() => credentials.filter((c) => !c.corrupt), [credentials]);
   const corrupt = useMemo(() => credentials.filter((c) => c.corrupt), [credentials]);
   const reuse = useMemo(() => analyzeReuse(valid), [valid]);
@@ -112,7 +112,7 @@ export function VaultProvider({ children }) {
   const itemsById = useMemo(() => Object.fromEntries(items.map((i) => [i.credential.id, i])), [items]);
   const summary = useMemo(() => summarizeVault(items, reuse), [items, reuse]);
 
-  // --------------------------------------------------------------- CRUD
+  
   const replaceCredential = (updated) => setCredentials((list) => list.map((c) => (c.id === updated.id ? updated : c)));
 
   const createCredential = useCallback(async (payload) => {
@@ -171,7 +171,7 @@ export function VaultProvider({ children }) {
     return checkAllBreaches(created);
   }, [createCredential, checkAllBreaches]);
 
-  // ------------------------------------------------------------ settings
+  
   const updateSettings = useCallback(async (changes) => {
     const previous = settings;
     setSettings((s) => ({ ...s, ...changes }));

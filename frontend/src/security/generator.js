@@ -1,15 +1,5 @@
-/**
- * Cryptographically secure password generation (Web Crypto getRandomValues).
- *
- * Uniform choice uses rejection sampling: a random 32-bit value is accepted
- * only if it lies below the largest multiple of the alphabet size, which
- * removes the modulo bias of `value % size`.
- *
- * One character from each selected class is guaranteed, then the result is
- * shuffled with a secure Fisher–Yates shuffle. That guarantee removes the
- * (vanishingly small) set of outputs missing a class, so the true entropy is
- * very slightly below L·log2(N); the difference is under 1 bit for L ≥ 12.
- */
+
+
 
 export const GENERATOR_SETS = {
   lowercase: 'abcdefghijklmnopqrstuvwxyz',

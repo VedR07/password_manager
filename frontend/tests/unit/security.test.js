@@ -92,7 +92,7 @@ describe('reuse detection', () => {
       { id: 'd', password: 'y' }, { id: 'e', password: 'y' }, { id: 'f', password: 'z' },
     ]);
     expect(r.groups).toHaveLength(2);
-    expect(r.edges).toHaveLength(3 + 1); // C(3,2) + C(2,2)
+    expect(r.edges).toHaveLength(3 + 1); 
     expect(r.reusedCredentials).toBe(5);
     expect(r.uniquePasswords).toBe(3);
   });

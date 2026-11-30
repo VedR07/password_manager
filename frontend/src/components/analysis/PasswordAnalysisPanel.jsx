@@ -2,10 +2,7 @@ import {
   BreachStatusCard, CollisionCard, FormulaExplainer, HashCard, KeyspaceCard, MetricsCard, RecommendationsCard, ReuseCard, StrengthCard,
 } from './AnalysisCards.jsx';
 
-/**
- * The full analysis pipeline for one password, as used in Add/Edit, the
- * generator and the credential detail page. `result` comes from usePasswordAnalysis.
- */
+
 export function PasswordAnalysisPanel({ result, sharedWith, detailed = true }) {
   const { analysis, sha1, sha1Error, hibp, hibpError, rangeSize, checking, runCheck } = result;
   if (analysis.length === 0) {

@@ -82,10 +82,7 @@ export const api = {
   updateSettings: (changes) => request('PUT', '/api/settings', changes),
 };
 
-/**
- * HIBP range lookup through the local proxy. The ONLY value sent is the
- * 5-character SHA-1 prefix; the suffix match happens in security/hibp.js.
- */
+
 export async function fetchHibpRange(prefix) {
   if (!/^[0-9A-F]{5}$/.test(prefix)) throw new HibpLookupError('malformed', 'Invalid SHA-1 prefix.');
   try {

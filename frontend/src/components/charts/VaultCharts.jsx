@@ -10,7 +10,7 @@ const LEVEL_ROWS = [
   ['very_strong', 'Very strong'],
 ];
 
-/** How many saved credentials fall into each overall level. Each bar is labelled; colour is secondary. */
+
 export function LevelBreakdownChart({ byLevel }) {
   const t = useChartTheme();
   const options = baseOptions(t);
@@ -41,7 +41,7 @@ export function LevelBreakdownChart({ byLevel }) {
   );
 }
 
-/** Draws the entropy classification thresholds as hairlines behind the bars. */
+
 const thresholdLines = {
   id: 'entropyThresholds',
   beforeDatasetsDraw(chart, _args, opts) {
@@ -64,7 +64,7 @@ const thresholdLines = {
   },
 };
 
-/** Entropy of each saved password, coloured by its overall level. */
+
 export function EntropyByCredentialChart({ items }) {
   const t = useChartTheme();
   const sorted = [...items].sort((a, b) => b.analysis.entropy - a.analysis.entropy);

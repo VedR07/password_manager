@@ -29,7 +29,7 @@ export function AppShell() {
     onLock: lockVault,
   });
 
-  // Move focus to the page on navigation so screen-reader and keyboard users start at the top.
+  
   useEffect(() => {
     window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });

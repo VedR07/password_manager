@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Each run uses a brand-new, throwaway vault database.
+
 const dataDir = mkdtempSync(join(tmpdir(), 'spv-e2e-'));
 const PORT = 5055;
 const backend = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'backend');

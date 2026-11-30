@@ -4,12 +4,7 @@ import { Link } from 'react-router-dom';
 const GROUP_CELL_H = 230;
 const SINGLE_CELL_H = 70;
 
-/**
- * Deterministic layout. Each reuse group — a complete subgraph K_k — is drawn
- * as a regular k-gon so the clique structure is visible; accounts with a
- * unique password (isolated vertices) sit in a grid underneath. The same
- * vault always produces the same picture, and nothing overlaps the edges.
- */
+
 function layout(nodes, groups, width) {
   const positions = {};
   const narrow = width < 520;
@@ -20,9 +15,9 @@ function layout(nodes, groups, width) {
     const cy = GROUP_CELL_H * Math.floor(g / cols) + GROUP_CELL_H / 2;
     const r = Math.max(50, Math.min(cellW / 2 - 70, 60 + 12 * ids.length));
     ids.forEach((id, i) => {
-      // Start at the top and go clockwise; a pair is drawn side by side.
+      
       const angle = ids.length === 2 ? Math.PI * i : -Math.PI / 2 + (2 * Math.PI * i) / ids.length;
-      // Vertices in the upper half get their label above, so it never crosses the polygon's edges.
+      
       positions[id] = { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) * 0.8, labelAbove: Math.sin(angle) < -0.3 };
     });
   });
@@ -43,7 +38,7 @@ function layout(nodes, groups, width) {
 
 const short = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 
-/** G = (V, E): V = saved accounts, E = pairs of accounts that share the same stored password. */
+
 export function ReuseGraph({ items, reuse, showIsolated = true }) {
   const nodes = useMemo(
     () => items
@@ -51,7 +46,7 @@ export function ReuseGraph({ items, reuse, showIsolated = true }) {
       .map((i) => ({ id: i.credential.id, label: i.credential.title || 'Untitled', group: reuse.groupById[i.credential.id] })),
     [items, reuse, showIsolated],
   );
-  // Lay out in real pixels at the container's width so labels stay readable on phones.
+  
   const canvasRef = useRef(null);
   const [width, setWidth] = useState(640);
   useEffect(() => {

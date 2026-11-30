@@ -1,15 +1,9 @@
-/**
- * Human-pattern detection. Theoretical entropy assumes every character is
- * chosen uniformly at random; these checks flag the structures that make
- * real human-chosen passwords far easier to guess than K = N^L suggests.
- *
- * Each warning: { id, severity: 'critical' | 'high' | 'medium', message, advice }.
- */
+
+
 
 import { codePoints } from './charset.js';
 
-// Frequently-seen passwords and base words (lower-case, compared after
-// undoing common "leet" substitutions and trimming trailing digits/symbols).
+
 const COMMON_PASSWORDS = new Set([
   '123456', '123456789', '12345678', '12345', '1234567', '1234567890', '1234', '111111', '000000', '123123',
   '654321', '666666', '121212', '112233', '159753', '987654321', '11111111', '88888888', '147258369',
@@ -36,7 +30,7 @@ function stripDecorations(text) {
   return text.replace(/^[^a-z]+|[^a-z]+$/g, '');
 }
 
-/** Longest run of characters whose code points step by +1 or −1 (abc, 987). */
+
 export function longestSequence(chars) {
   let best = { length: 1, start: 0 };
   let runStart = 0;
@@ -57,7 +51,7 @@ export function longestSequence(chars) {
   return best.length >= 3 ? { length: best.length, text: chars.slice(best.start, best.start + best.length).join('') } : null;
 }
 
-/** Longest run of one repeated character (aaaa, 1111). */
+
 export function longestRepeat(chars) {
   let best = { length: 1, char: chars[0] };
   let run = 1;
@@ -68,7 +62,7 @@ export function longestRepeat(chars) {
   return best.length >= 3 ? best : null;
 }
 
-/** Longest substring (≥ 4) that walks along a keyboard row, forwards or backwards. */
+
 export function longestKeyboardWalk(password) {
   const lower = password.toLowerCase();
   let best = '';
@@ -84,7 +78,7 @@ export function longestKeyboardWalk(password) {
   return best.length >= 4 ? best : null;
 }
 
-/** Tokens from the account (username, email local part, site name) that a targeted attacker would try. */
+
 function personalTokens(context = {}) {
   const tokens = new Set();
   const add = (value) => {
@@ -98,7 +92,7 @@ function personalTokens(context = {}) {
   add(context.username);
   add(context.email?.split('@')[0]);
   add(context.title);
-  if (context.website) add(context.website.replace(/^https?:\/\//i, '').split('/')[0]);
+  if (context.website) add(context.website.replace(/^https?:\/\
   return [...tokens];
 }
 
@@ -107,8 +101,8 @@ export function detectPatterns(password, context = {}) {
   if (!password) return warnings;
   const chars = codePoints(password);
   const lower = password.toLowerCase();
-  // Try the password as typed, de-leeted, and with leading/trailing digits and
-  // symbols removed (before and after de-leeting, since "123!" de-leets to letters).
+  
+  
   const candidates = [lower, deLeet(lower), stripDecorations(deLeet(lower)), deLeet(stripDecorations(lower))];
 
   if (candidates.some((c) => c.length >= 4 && COMMON_PASSWORDS.has(c))) {

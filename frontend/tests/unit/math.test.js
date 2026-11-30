@@ -90,7 +90,7 @@ describe('birthday collision P ≈ 1 − e^(−n(n−1)/2N)', () => {
   });
 
   it('avoids catastrophic cancellation for very small x', () => {
-    // 1 - Math.exp(-1e-20) === 0 in doubles; expm1 keeps the value.
+    
     expect(1 - Math.exp(-1e-20)).toBe(0);
     expect(collisionProbability(2, 20).probability).toBeCloseTo(1e-20, 30);
   });

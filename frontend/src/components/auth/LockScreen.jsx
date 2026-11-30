@@ -8,7 +8,7 @@ function formatWait(seconds) {
   return s >= 60 ? `${Math.floor(s / 60)} min ${s % 60}s` : `${s}s`;
 }
 
-/** Vault lock screen with server-enforced attempt limiting and progressive lockout. */
+
 export function LockScreen() {
   const { authStatus, unlock, lockReason, refreshStatus } = useVault();
   const [pin, setPin] = useState('');

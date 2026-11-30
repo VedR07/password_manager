@@ -28,7 +28,7 @@ export function Card({ title, icon, children, aside, className = '' }) {
   );
 }
 
-// -------------------------------------------------------------- strength
+
 export function StrengthCard({ analysis, hibpStatus }) {
   const { flags } = analysis;
   const checking = hibpStatus === 'checking';
@@ -71,9 +71,9 @@ function Signal({ ok, label, value, detail }) {
   );
 }
 
-// --------------------------------------------------------------- metrics
+
 export function MetricsCard({ analysis }) {
-  // Always list the four main classes; space and Unicode only when present.
+  
   const classes = CHARACTER_CLASSES.filter((c) => !['space', 'unicode'].includes(c.id) || analysis.characterSets[c.id]);
   return (
     <Card title="Password characteristics" icon="sigma">
@@ -115,7 +115,7 @@ function Metric({ label, value, unit }) {
   );
 }
 
-// -------------------------------------------------------------- keyspace
+
 export function KeyspaceCard({ analysis }) {
   const digits = analysis.length ? analysis.keyspace.toString().length : 1;
   return (
@@ -139,7 +139,7 @@ export function KeyspaceCard({ analysis }) {
   );
 }
 
-// ------------------------------------------------------------- collision
+
 const SPACES = {
   password: { label: 'This keyspace', describe: (a) => `N = K = ${a.characterSpace}${superscript(a.length)}` },
   sha1: { label: 'SHA-1 outputs', describe: () => 'N = 2¹⁶⁰ possible SHA-1 hashes' },

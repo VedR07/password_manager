@@ -2,10 +2,7 @@ import { Line } from 'react-chartjs-2';
 import { collisionProbability, formatProbability, superscript } from '../../security/math.js';
 import { axis, baseOptions, useChartTheme } from './chartTheme.js';
 
-/**
- * P(collision) against the number of samples n (log scale on x). The curve
- * rises from ~0 to ~1 around n ≈ √N — the birthday bound.
- */
+
 export function CollisionChart({ log10N, n }) {
   const t = useChartTheme();
   const xMax = Math.max(2, Math.ceil(log10N / 2 + 1.5));

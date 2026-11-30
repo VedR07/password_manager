@@ -9,7 +9,7 @@ async function writeClipboard(text) {
     await navigator.clipboard.writeText(text);
     return;
   }
-  // Fallback for browsers without the async Clipboard API.
+  
   const area = document.createElement('textarea');
   area.value = text;
   area.setAttribute('readonly', '');
@@ -22,7 +22,7 @@ async function writeClipboard(text) {
   if (!ok) throw new Error('copy unsupported');
 }
 
-/** Copy text; secrets are cleared from the clipboard after the configured timeout. Values are never logged. */
+
 export function useClipboard() {
   const { settings } = useVault();
   const toast = useToast();
@@ -38,7 +38,7 @@ export function useClipboard() {
     if (secret && seconds > 0) {
       clearTimeout(clearTimer);
       clearTimer = setTimeout(() => {
-        writeClipboard('').catch(() => {}); // may fail if the page is not focused; nothing else to do
+        writeClipboard('').catch(() => {}); 
       }, seconds * 1000);
       toast(`${label} copied — clipboard clears in ${seconds}s`);
     } else {

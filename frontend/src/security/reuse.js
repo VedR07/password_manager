@@ -1,10 +1,5 @@
-/**
- * Password-reuse detection and the reuse graph G = (V, E):
- *   V = saved accounts
- *   E = {(u, v) : u ≠ v and password(u) = password(v)}
- * Each group of accounts sharing one password forms a complete subgraph
- * (a clique). Comparison happens in browser memory only.
- */
+
+
 
 export function analyzeReuse(credentials) {
   const byPassword = new Map();
@@ -43,7 +38,7 @@ export function analyzeReuse(credentials) {
   };
 }
 
-/** Ids of the other accounts sharing this credential's password. */
+
 export function sharedWith(reuse, id) {
   const group = reuse.groups[reuse.groupById[id]];
   return group ? group.filter((other) => other !== id) : [];

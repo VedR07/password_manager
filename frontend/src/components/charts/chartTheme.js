@@ -5,7 +5,7 @@ Chart.register(BarElement, CategoryScale, LinearScale, LineElement, PointElement
 Chart.defaults.font.family = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 Chart.defaults.animation.duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 250;
 
-/** Status palette (fixed, never used for categorical series); always paired with a text label. */
+
 export const STATUS_COLORS = {
   good: '#0ca30c',
   warning: '#fab219',
@@ -36,7 +36,7 @@ function readTokens() {
   };
 }
 
-/** Chart colours come from CSS tokens; re-read whenever the theme changes. */
+
 export function useChartTheme() {
   const [tokens, setTokens] = useState(readTokens);
   useEffect(() => {

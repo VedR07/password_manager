@@ -18,11 +18,7 @@ export const CATEGORY_OPTIONS = [
 
 const EMPTY = { title: '', website: '', username: '', email: '', password: '', notes: '', category: 'passwords', favorite: false };
 
-/**
- * Add / Edit credential sheet. The password is analysed locally as it is
- * typed; on save the (debounced) HIBP result for the exact password being
- * saved is stored with it, so no stale breach data is ever kept.
- */
+
 export function CredentialForm({ credential, initialPassword, onClose, onSaved }) {
   const { credentials, createCredential, updateCredential } = useVault();
   const copy = useClipboard();
@@ -35,12 +31,12 @@ export function CredentialForm({ credential, initialPassword, onClose, onSaved }
   const [showGenerator, setShowGenerator] = useState(false);
   const [showFullAnalysis, setShowFullAnalysis] = useState(false);
   const [errors, setErrors] = useState({});
-  const [saving, setSaving] = useState(null); // null | 'checking' | 'saving'
+  const [saving, setSaving] = useState(null); 
   const [saveError, setSaveError] = useState(null);
 
   const set = (field) => (e) => setForm((f) => ({ ...f, [field]: e?.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e }));
 
-  // Reuse is computed locally against the other decrypted credentials in memory.
+  
   const sharedWith = useMemo(
     () => (form.password ? credentials.filter((c) => c.password === form.password && c.id !== credential?.id) : []),
     [credentials, form.password, credential],

@@ -1,4 +1,4 @@
-/** Category/filter definitions shared by the home tiles and list pages. */
+
 
 export const FILTERS = {
   all: { title: 'All', icon: 'key', tone: 'blue', match: () => true },
@@ -13,7 +13,7 @@ export const FILTERS = {
 
 const CATEGORY_LABELS = { passwords: 'passwords', wifi: 'wi-fi wifi', security: 'security', other: 'other' };
 
-/** Case-insensitive search across name, website, username, email, notes and category. */
+
 export function matchesSearch(item, query) {
   const q = query.trim().toLowerCase();
   if (!q) return true;

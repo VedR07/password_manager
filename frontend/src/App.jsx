@@ -28,7 +28,7 @@ function Gate() {
     try {
       localStorage.setItem(THEME_CACHE_KEY, settings.theme);
     } catch {
-      /* storage unavailable: the theme still applies for this session */
+      
     }
   }, [settings.theme]);
 

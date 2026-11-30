@@ -9,11 +9,7 @@ const BANDS = [
   { from: THRESHOLDS.veryStrongBits, to: MAX_BITS, label: 'Very strong', tone: 'good' },
 ];
 
-/**
- * Entropy on a 0–128-bit scale with the classification thresholds marked.
- * Rendered as an accessible <meter>-style bar rather than a chart: it shows a
- * single value, and the thresholds must be exact.
- */
+
 export function EntropyScale({ bits }) {
   const clamped = Math.min(bits, MAX_BITS);
   const band = BANDS.find((b) => clamped >= b.from && clamped < b.to) ?? BANDS[BANDS.length - 1];

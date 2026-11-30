@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { sha1Hex } from '../security/sha1.js';
 
-/** Local SHA-1 of `text` (Web Crypto). Returns { sha1, error }. */
+
 export function useSha1(text) {
   const [state, setState] = useState({ sha1: null, error: null });
   useEffect(() => {

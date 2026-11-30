@@ -1,25 +1,5 @@
-/**
- * Transparent security classification. No opaque numeric score: every level
- * comes from the explicit rules below, and the UI shows which rule applied.
- *
- * Step 1 — intrinsic strength (maths + human patterns only):
- *   very_weak   H < 28 bits, or L < 6, or a common/near-common password
- *   weak        H < 40 bits, or L < 8, or any high-severity pattern
- *   fair        H < 60 bits, or L < 12, or any medium-severity pattern
- *   very_strong H ≥ 80 bits and L ≥ 16 and ≥ 3 character classes (no patterns)
- *   strong      everything else (H ≥ 60, L ≥ 12, no patterns)
- *
- * Step 2 — overall level combines the independent real-world signals; the
- * worst applicable rule wins, because theoretical strength ≠ real security:
- *   critical    breached (found in HIBP), or intrinsic very_weak, or weak AND reused
- *   high_risk   reused on another saved account, or intrinsic weak
- *   moderate    intrinsic fair
- *   strong      intrinsic strong
- *   very_strong intrinsic very_strong
- *
- * If the breach check could not run, the level is kept but marked
- * "unverified" — an unchecked password is never reported as not breached.
- */
+
+
 
 export const THRESHOLDS = {
   veryWeakBits: 28,
@@ -66,7 +46,7 @@ export function intrinsicStrength({ entropy, length, classCount, warnings }) {
   return { level: 'strong', reason: `≥ ${t.fairBits} bits and ≥ ${t.fairLength} characters` };
 }
 
-/** hibp: { status: 'found' | 'not_found' | 'unavailable' | 'unchecked' | 'checking', count } */
+
 export function overallLevel(intrinsic, { hibp, reuseCount }) {
   const breached = hibp?.status === 'found';
   const reused = reuseCount > 1;
@@ -86,7 +66,7 @@ export function overallLevel(intrinsic, { hibp, reuseCount }) {
   return { level, reason, verified, flags: { weak, reused, breached, unverified: !verified } };
 }
 
-/** List badge text built from the independent flags (never colour alone). */
+
 export function statusBadge(flags, intrinsicLevel) {
   const parts = [];
   if (flags.weak) parts.push('Weak');

@@ -1,4 +1,4 @@
-/** Original line icons (24×24 grid, 1.8px stroke). Decorative unless a label is given. */
+
 
 const PATHS = {
   key: 'M14.5 9.5a4.5 4.5 0 1 1-2.2-3.87M14.5 9.5 21 16v3h-3v-2h-2v-2h-2l-1.2-1.2M8 11.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z',
