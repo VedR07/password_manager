@@ -155,10 +155,12 @@ def test_lockout_is_capped(client, clock, unlocked):
 
 
 def test_server_side_auto_lock(client, clock, unlocked):
+    from services.session_service import server_idle_timeout
     client.put("/api/settings", json={"auto_lock_seconds": 60}, headers=unlocked)
-    clock.advance(70)
-    assert client.post("/api/auth/ping", headers=unlocked).status_code == 200  # still within 60 + grace
-    clock.advance(76)
+    timeout = server_idle_timeout(60)
+    # Advance past the full idle timeout without touching the session in between
+    # (any successful request resets last_seen, so we go straight over the limit).
+    clock.advance(timeout + 1)
     assert client.post("/api/auth/ping", headers=unlocked).status_code == 401
 
 

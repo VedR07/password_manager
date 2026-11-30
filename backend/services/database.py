@@ -203,6 +203,11 @@ class Database:
     def _is_pg(self) -> bool:
         return bool(self._url)
 
+    @property
+    def path(self) -> str:
+        """SQLite file path (None when using PostgreSQL)."""
+        return self._path
+
     # ---------------------------------------------------------------- schema
 
     def _init_schema(self) -> None:
