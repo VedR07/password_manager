@@ -81,9 +81,7 @@ export function LockScreen() {
             <p className="muted">{remaining} attempt{remaining === 1 ? '' : 's'} remaining before a lockout.</p>
           ) : null}
         </div>
-        <p className="auth-footnote">
-          <Icon name="shield" size={14} /> Your PIN is never stored. It derives the encryption key with PBKDF2-HMAC-SHA256; after {authStatus?.max_attempts ?? 5} wrong attempts the vault locks with a delay that doubles on each further failure.
-        </p>
+
       </div>
     </main>
   );
