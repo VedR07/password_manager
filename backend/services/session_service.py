@@ -10,15 +10,13 @@ import secrets
 import threading
 import time
 
-# The browser enforces the user's exact auto-lock delay; the server adds a
-# grace period on top as defence in depth for abandoned sessions.
-# Set to 15 minutes so the server never times out before the client does.
-MIN_SERVER_IDLE_SECONDS = 900
-GRACE_SECONDS = 60
+# Sessions are kept alive indefinitely (30-day rolling window).
+# The server never force-expires a session on its own.
+SESSION_LIFETIME_SECONDS = 86400 * 30  # 30 days
 
 
 def server_idle_timeout(auto_lock_seconds: int) -> int:
-    return max(auto_lock_seconds, MIN_SERVER_IDLE_SECONDS) + GRACE_SECONDS
+    return SESSION_LIFETIME_SECONDS
 
 
 class SessionStore:
